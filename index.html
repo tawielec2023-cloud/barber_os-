@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BARBER_OS // ระบบบันทึกรายรับ-รายจ่าย</title>
-    <!-- โหลดฟอนต์สไตล์ไซเบอร์และภาษาไทยสำหรับโมดูลอนาคต -->
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Prompt:wght@300;400;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -93,6 +92,7 @@
             height: 15px;
             border-top: 3px solid var(--cyber-cyan);
             border-left: 3px solid var(--cyber-cyan);
+            z-index: 10;
         }
 
         .container::after {
@@ -104,6 +104,7 @@
             height: 15px;
             border-bottom: 3px solid var(--cyber-pink);
             border-right: 3px solid var(--cyber-pink);
+            z-index: 10;
         }
 
         /* Header Futuristic Dashboard */
@@ -131,7 +132,7 @@
             text-transform: uppercase;
             font-family: 'Orbitron', sans-serif;
             opacity: 0.8;
-            margin-bottom: 15px; /* เพิ่มระยะห่างให้ปุ่มใหม่ */
+            margin-bottom: 15px;
         }
 
         /* ปุ่มเปิดดูฐานข้อมูล (Database View Button) */
@@ -170,6 +171,53 @@
             0% { transform: translateY(-150px); opacity: 0; }
             50% { opacity: 0.8; }
             100% { transform: translateY(150px); opacity: 0; }
+        }
+
+        /* ========================================================
+           CYBER TABS NAVIGATION SYSTEM (ระบบเมนูแท็บนำทางที่เพิ่มเข้ามา)
+           ======================================================== */
+        .cyber-tabs {
+            display: flex;
+            background: rgba(255, 255, 255, 0.02);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 0 5px;
+        }
+
+        .cyber-tab {
+            flex: 1;
+            padding: 14px 10px;
+            color: rgba(224, 224, 255, 0.6);
+            background: transparent;
+            border: none;
+            border-bottom: 3px solid transparent;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            font-family: 'Orbitron', 'Prompt', sans-serif;
+            text-transform: uppercase;
+            text-align: center;
+        }
+
+        .cyber-tab:hover {
+            color: var(--cyber-cyan);
+            background: rgba(0, 240, 255, 0.05);
+        }
+
+        .cyber-tab.active {
+            color: var(--cyber-cyan);
+            border-bottom-color: var(--cyber-cyan);
+            text-shadow: 0 0 8px var(--cyber-cyan);
+            background: rgba(0, 240, 255, 0.03);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
         }
 
         form {
@@ -241,6 +289,11 @@
         }
 
         /* Responsive Grid Row Layout */
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+
         .form-row {
             display: flex;
             gap: 20px;
@@ -398,6 +451,114 @@
         }
 
         /* ========================================================
+           MONITOR DASHBOARD ELEMENTS (CSS สไตล์สำหรับระบบตรวจสอบข้อมูล)
+           ======================================================== */
+        .dashboard-wrapper {
+            padding: 30px 25px;
+        }
+
+        .db-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .db-card {
+            background: rgba(5, 5, 10, 0.5);
+            border: 1px solid var(--glass-border);
+            padding: 15px;
+            position: relative;
+        }
+
+        .db-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+        }
+
+        .card-income::before { background: var(--cyber-green); }
+        .card-income .db-card-value { color: var(--cyber-green); text-shadow: 0 0 8px rgba(57, 255, 20, 0.4); }
+
+        .card-expense::before { background: var(--cyber-pink); }
+        .card-expense .db-card-value { color: var(--cyber-pink); text-shadow: 0 0 8px rgba(255, 0, 85, 0.4); }
+
+        .card-net::before { background: var(--cyber-yellow); }
+        .card-net .db-card-value { color: var(--cyber-yellow); text-shadow: 0 0 8px rgba(255, 234, 0, 0.4); }
+
+        .db-card-label {
+            font-size: 0.7rem;
+            color: #8a8aaf;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .db-card-value {
+            font-size: 1.15rem;
+            font-weight: 700;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            border: 1px solid var(--glass-border);
+            background: rgba(5, 5, 10, 0.4);
+            margin-top: 15px;
+        }
+
+        .cyber-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            text-align: left;
+        }
+
+        .cyber-table th {
+            background: rgba(0, 240, 255, 0.08);
+            color: var(--cyber-cyan);
+            padding: 12px;
+            font-weight: 700;
+            font-family: 'Orbitron', sans-serif;
+            border-bottom: 1px solid var(--glass-border);
+            letter-spacing: 1px;
+        }
+
+        .cyber-table td {
+            padding: 12px;
+            border-bottom: 1px dashed rgba(0, 240, 255, 0.1);
+            color: #e0e0ff;
+        }
+
+        .cyber-table tr:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .cyber-badge {
+            padding: 2px 6px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-family: 'Orbitron', 'Prompt', sans-serif;
+            display: inline-block;
+        }
+
+        .badge-income {
+            background: rgba(57, 255, 20, 0.15);
+            color: var(--cyber-green);
+            border: 1px solid var(--cyber-green);
+        }
+
+        .badge-expense {
+            background: rgba(255, 0, 85, 0.15);
+            color: var(--cyber-pink);
+            border: 1px solid var(--cyber-pink);
+        }
+
+        /* ========================================================
            DATABASE MODAL (หน้าต่างป๊อปอัป) CSS
            ======================================================== */
         .modal-overlay {
@@ -506,12 +667,15 @@
             .header {
                 padding: 25px 15px;
             }
-            form {
+            form, .dashboard-wrapper {
                 padding: 20px 15px;
             }
             .modal-content {
                 width: 100%;
                 height: 95vh;
+            }
+            .cyber-tabs {
+                font-size: 0.75rem;
             }
         }
     </style>
@@ -523,7 +687,6 @@
         <h1>⚡ BARBER_OS.v2</h1>
         <p>TRANSACTION LOGGING MODULE</p>
         
-        <!-- ปุ่มเรียกหน้าต่าง Database -->
         <button type="button" class="db-view-btn" id="openDbBtn">
             [ 👁️ VIEW DATABASE ]
         </button>
@@ -531,96 +694,142 @@
         <div class="scanline"></div>
     </div>
 
-    <form id="barberForm">
-        <!-- มอนิเตอร์แจ้งสถานะการบันทึกข้อมูล -->
-        <div id="alertSuccess" class="alert alert-success">>> SUCCESS: บันทึกข้อมูลเข้าสู่อาร์เรย์สำเร็จ [ SHEET_UPDATED ]</div>
-        <div id="alertError" class="alert alert-error">>> ERROR: การเชื่อมต่อล้มเหลว กรุณาตรวจสอบเว็บแอปสคริปต์</div>
-
-        <!-- 1. ประเภทรายการ -->
-        <div class="form-group">
-            <label>SYS_TYPE // ประเภทรายการ</label>
-            <div class="type-toggle">
-                <div class="type-option">
-                    <input type="radio" id="type-income" name="transaction_type" value="รายรับ" checked>
-                    <label for="type-income">INCOME // รายรับ</label>
-                </div>
-                <div class="type-option">
-                    <input type="radio" id="type-expense" name="transaction_type" value="รายจ่าย">
-                    <label for="type-expense">EXPENSE // รายจ่าย</label>
-                </div>
-            </div>
-        </div>
-
-        <!-- วันที่และเวลาโครงสร้างฟิวเจอร์ริสติก -->
-        <div class="form-row">
-            <!-- 2. วันที่ -->
-            <div class="form-group">
-                <label for="date">DATE // วันที่</label>
-                <input type="date" id="date" name="date" required>
-            </div>
-            <!-- 3. เวลา -->
-            <div class="form-group">
-                <label for="time">TIME // เวลา</label>
-                <input type="time" id="time" name="time" required>
-            </div>
-        </div>
-
-        <!-- 4. หมวดหมู่ -->
-        <div class="form-group">
-            <label for="category">CATEGORY // หมวดหมู่รายการ</label>
-            <select id="category" name="category" required>
-                <!-- ควบคุมการแสดงผลแบบแมทริกซ์โดย JavaScript -->
-            </select>
-        </div>
-
-        <!-- 5. ชื่อช่างผู้ให้บริการ -->
-        <div class="form-group">
-            <label for="barber_name">OPERATOR // ชื่อช่างผู้ให้บริการ</label>
-            <select id="barber_name" name="barber_name">
-                <option value="ส่วนกลาง/ร้าน">ส่วนกลาง / ร้าน (MAIN_UNIT)</option>
-                <option value="ช่างเอ">ช่างเอ (BARBER_A)</option>
-                <option value="ช่างบี">ช่างบี (BARBER_B)</option>
-                <option value="ช่างซี">ช่างซี (BARBER_C)</option>
-                <option value="-">- (ไม่มีส่วนเกี่ยวข้อง / รายจ่าย)</option>
-            </select>
-        </div>
-
-        <!-- 6. ช่องทางการชำระเงิน -->
-        <div class="form-group">
-            <label for="payment_method">GATEWAY // ช่องทางการชำระเงิน</label>
-            <select id="payment_method" name="payment_method" required>
-                <option value="เงินสด">💵 CASH // เงินสด</option>
-                <option value="โอนเงินผ่านธนาคาร">📱 E-PAYMENT // โอนผ่านธนาคาร</option>
-                <option value="บัตรเครดิต">💳 CREDIT CARD // บัตรเครดิต</option>
-                <option value="อื่นๆ">기 EXTERNAL // อื่นๆ</option>
-            </select>
-        </div>
-
-        <!-- 7. จำนวนเงิน -->
-        <div class="form-group">
-            <label for="amount">NET_AMOUNT // จำนวนเงิน</label>
-            <div class="amount-container">
-                <input type="number" id="amount" name="amount" placeholder="0.00" min="0.01" step="any" required>
-            </div>
-        </div>
-
-        <!-- 8. รายละเอียดเพิ่มเติม -->
-        <div class="form-group">
-            <label for="description">DATA_LOG // รายละเอียดเพิ่มเติม</label>
-            <textarea id="description" name="description" placeholder="ระบุรายละเอียดทางกายภาพหรือบริการเสริมเพิ่มเติมที่นี่..."></textarea>
-        </div>
-
-        <!-- ปุ่มประมวลผลการจัดส่งข้อมูล -->
-        <button type="submit" id="submitBtn">
-            <div id="spinner" class="spinner"></div>
-            <span id="btnText">EXECUTE_LOG // บันทึกรายการ</span>
+    <div class="cyber-tabs">
+        <button type="button" class="cyber-tab active" id="tabLogBtn">
+            [ 🖊️ LOG_TRANSACTION // บันทึกรายการ ]
         </button>
-    </form>
+        <button type="button" class="cyber-tab" id="tabDashboardBtn">
+            [ 📊 CHECK_BALANCE // ตรวจสอบรายรับ-รายจ่าย ]
+        </button>
+    </div>
+
+    <div id="logTab" class="tab-content active">
+        <form id="barberForm">
+            <div id="alertSuccess" class="alert alert-success">>> SUCCESS: บันทึกข้อมูลเข้าสู่อาร์เรย์สำเร็จ [ SHEET_UPDATED ]</div>
+            <div id="alertError" class="alert alert-error">>> ERROR: การเชื่อมต่อล้มเหลว กรุณาตรวจสอบเว็บแอปสคริปต์</div>
+
+            <div class="form-group">
+                <label>SYS_TYPE // ประเภทรายการ</label>
+                <div class="type-toggle">
+                    <div class="type-option">
+                        <input type="radio" id="type-income" name="transaction_type" value="รายรับ" checked>
+                        <label for="type-income">INCOME // รายรับ</label>
+                    </div>
+                    <div class="type-option">
+                        <input type="radio" id="type-expense" name="transaction_type" value="รายจ่าย">
+                        <label for="type-expense">EXPENSE // รายจ่าย</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="date">DATE // วันที่</label>
+                    <input type="date" id="date" name="date" required>
+                </div>
+                <div class="form-group">
+                    <label for="time">TIME // เวลา</label>
+                    <input type="time" id="time" name="time" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="category">CATEGORY // หมวดหมู่รายการ</label>
+                <select id="category" name="category" required>
+                    </select>
+            </div>
+
+            <div class="form-group">
+                <label for="barber_name">OPERATOR // ชื่อช่างผู้ให้บริการ</label>
+                <select id="barber_name" name="barber_name">
+                    <option value="ส่วนกลาง/ร้าน">ส่วนกลาง / ร้าน (MAIN_UNIT)</option>
+                    <option value="ช่างเอ">ช่างเอ (BARBER_A)</option>
+                    <option value="ช่างบี">ช่างบี (BARBER_B)</option>
+                    <option value="ช่างซี">ช่างซี (BARBER_C)</option>
+                    <option value="-">- (ไม่มีส่วนเกี่ยวข้อง / รายจ่าย)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="payment_method">GATEWAY // ช่องทางการชำระเงิน</label>
+                <select id="payment_method" name="payment_method" required>
+                    <option value="เงินสด">💵 CASH // เงินสด</option>
+                    <option value="โอนเงินผ่านธนาคาร">📱 E-PAYMENT // โอนผ่านธนาคาร</option>
+                    <option value="บัตรเครดิต">💳 CREDIT CARD // บัตรเครดิต</option>
+                    <option value="อื่นๆ">기 EXTERNAL // อื่นๆ</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="amount">NET_AMOUNT // จำนวนเงิน</label>
+                <div class="amount-container">
+                    <input type="number" id="amount" name="amount" placeholder="0.00" min="0.01" step="any" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="description">DATA_LOG // รายละเอียดเพิ่มเติม</label>
+                <textarea id="description" name="description" placeholder="ระบุรายละเอียดทางกายภาพหรือบริการเสริมเพิ่มเติมที่นี่..."></textarea>
+            </div>
+
+            <button type="submit" id="submitBtn">
+                <div id="spinner" class="spinner"></div>
+                <span id="btnText">EXECUTE_LOG // บันทึกรายการ</span>
+            </button>
+        </form>
+    </div>
+
+    <div id="dashboardTab" class="tab-content">
+        <div class="dashboard-wrapper">
+            <div id="dbLoadingStatus" class="alert alert-success" style="display: block; border-color: var(--cyber-yellow); color: var(--cyber-yellow); background: rgba(255,234,0,0.05);">
+                >> SYSTEM: INITIALIZING_DATA_STREAM... กำลังเชื่อมโยงข้อมูลโครงข่ายคลาวด์ชีต
+            </div>
+
+            <div id="dashboardRealContent" style="display: none;">
+                <div class="db-grid">
+                    <div class="db-card card-income">
+                        <div class="db-card-label">TOTAL_INCOME // รายรับรวม</div>
+                        <div class="db-card-value" id="valTotalIncome">0.00 THB</div>
+                    </div>
+                    <div class="db-card card-expense">
+                        <div class="db-card-label">TOTAL_EXPENSE // รายจ่ายรวม</div>
+                        <div class="db-card-value" id="valTotalExpense">0.00 THB</div>
+                    </div>
+                    <div class="db-card card-net">
+                        <div class="db-card-label">NET_BALANCE // คงเหลือสุทธิ</div>
+                        <div class="db-card-value" id="valNetBalance">0.00 THB</div>
+                    </div>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                    <div style="font-size: 0.8rem; color: var(--cyber-cyan); font-weight: 600; letter-spacing: 1px;">
+                        >> RECENT_LOGS // ประวัติ 20 รายการล่าสุด
+                    </div>
+                    <button type="button" class="db-view-btn" id="refreshMetricsBtn" style="padding: 4px 8px; font-size: 0.7rem;">
+                        🔄 REFRESH
+                    </button>
+                </div>
+
+                <div class="table-container">
+                    <table class="cyber-table">
+                        <thead>
+                            <tr>
+                                <th>DATE</th>
+                                <th>TYPE</th>
+                                <th>CATEGORY</th>
+                                <th>OPERATOR</th>
+                                <th style="text-align: right;">AMOUNT</th>
+                            </tr>
+                        </thead>
+                        <tbody id="metricsTableBody">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 
-<!-- ========================================================
-     MODAL OVERLAY สำหรับแสดง Google Sheet (Iframe)
-     ======================================================== -->
 <div class="modal-overlay" id="dbModal">
     <div class="modal-content">
         <div class="modal-header">
@@ -628,8 +837,7 @@
             <button class="close-modal-btn" id="closeDbBtn">X CLOSE</button>
         </div>
         <div class="modal-body">
-            <!-- แปลงลิงก์แชร์เป็น /htmlembed เพื่อให้แสดงผลแบบไม่มีแถบเครื่องมือรบกวนตา -->
-            <iframe src="https://docs.google.com/spreadsheets/d/14beu-9h6JjnKzZ চ্যালেঞ্জzSDKg0S2ffTQQGZZWFrToZhYaxmYdc/htmlembed?widget=true&headers=false"></iframe>
+            <iframe src="https://docs.google.com/spreadsheets/d/14beu-9h6JjnKzZSDKg0S2ffTQQGZZWFrToZhYaxmYdc/htmlembed?widget=true&headers=false"></iframe>
         </div>
     </div>
 </div>
@@ -639,6 +847,9 @@
     // CONFIGURATION MODULE: วาง URL ของ Google Apps Script ที่ Deploy แบบ Web App ลงที่นี่
     // =========================================================================
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbIKEKUJrSAhHEJlL0qCVeOg-O9grcemt0ScfqFtn8X6RsGSfZnwgivrEB16FQyZ1S7w/exec";
+    
+    // ลิงก์ฐานข้อมูลเพื่อใช้ดึงข้อมูลด้วย Visualization API มาประมวลผลกระดานตรวจสอบ
+    const SHEET_DATA_URL = "https://docs.google.com/spreadsheets/d/14beu-9h6JjnKzZSDKg0S2ffTQQGZZWFrToZhYaxmYdc/gviz/tq?tqx=out:json";
 
     // ฐานข้อมูลประเภทของงานบริการอิงตามคู่มือที่กำหนด
     const categories = {
@@ -701,14 +912,149 @@
         radio.addEventListener('change', updateCategories);
     });
 
+    // =========================================================================
+    // TAB INTERACTIONS LOGIC (ระบบควบคุมการสลับหน้าเมนู)
+    // =========================================================================
+    const tabLogBtn = document.getElementById('tabLogBtn');
+    const tabDashboardBtn = document.getElementById('tabDashboardBtn');
+    const logTab = document.getElementById('logTab');
+    const dashboardTab = document.getElementById('dashboardTab');
+
+    tabLogBtn.addEventListener('click', () => {
+        tabLogBtn.classList.add('active');
+        tabDashboardBtn.classList.remove('active');
+        logTab.classList.add('active');
+        dashboardTab.classList.remove('active');
+    });
+
+    tabDashboardBtn.addEventListener('click', () => {
+        tabDashboardBtn.classList.add('active');
+        tabLogBtn.classList.remove('active');
+        dashboardTab.classList.add('active');
+        logTab.classList.remove('active');
+        fetchSheetMetrics(); // ดึงประมวลผลกระดานข้อมูลสดทันทีเมื่อคลิกเข้าดูเมนู
+    });
+
+    // =========================================================================
+    // DYNAMIC SHEET METRICS LOGIC (ระบบดึงฐานข้อมูลมาคำนวณสรุปรายรับ-รายจ่าย)
+    // =========================================================================
+    async function fetchSheetMetrics() {
+        const loadingStatus = document.getElementById('dbLoadingStatus');
+        const realContent = document.getElementById('dashboardRealContent');
+        
+        loadingStatus.style.display = 'block';
+        loadingStatus.textContent = '>> SYSTEM: INITIALIZING_DATA_STREAM... กำลังเชื่อมโยงข้อมูลโครงข่ายคลาวด์ชีต';
+        realContent.style.display = 'none';
+
+        try {
+            const response = await fetch(SHEET_DATA_URL);
+            const text = await response.text();
+            
+            // ตัดคำแปลงข้อความดิบให้เป็น JSON วัตถุที่สมบูรณ์จาก Visualization Engine
+            const startIdx = text.indexOf('{');
+            const endIdx = text.lastIndexOf('}') + 1;
+            const jsonStr = text.substring(startIdx, endIdx);
+            const data = JSON.parse(jsonStr);
+            
+            const rows = data.table.rows;
+            
+            // ตั้งค่าดีฟอลต์ดัชนีระบุตำแหน่งคอลัมน์มาตรฐานแบบยืดหยุ่น
+            let dateIdx = 1, typeIdx = 3, catIdx = 4, amountIdx = 6, operatorIdx = 8;
+            
+            // แสกนตรวจสอบป้ายหัวข้อคอลัมน์จริงเพื่อความแม่นยำสูงสุด
+            data.table.cols.forEach((col, idx) => {
+                if (col.label) {
+                    const lbl = col.label.toLowerCase();
+                    if (lbl.includes('วัน') || lbl.includes('date')) dateIdx = idx;
+                    if (lbl.includes('ประเภท') || lbl.includes('type')) typeIdx = idx;
+                    if (lbl.includes('หมวด') || lbl.includes('category')) catIdx = idx;
+                    if (lbl.includes('เงิน') || lbl.includes('amount') || lbl.includes('เน็ต')) amountIdx = idx;
+                    if (lbl.includes('ช่าง') || lbl.includes('operator') || lbl.includes('barber')) operatorIdx = idx;
+                }
+            });
+
+            let sumIncome = 0;
+            let sumExpense = 0;
+            let cleanLogs = [];
+
+            // ทำการลูปอ่านโครงสร้างแถวข้อมูลชีตทั้งหมดเพื่อคำนวณผล
+            rows.forEach(row => {
+                const cells = row.c;
+                if (!cells) return;
+
+                const rawType = cells[typeIdx] ? String(cells[typeIdx].v).trim() : '';
+                const rawAmount = cells[amountIdx] ? parseFloat(cells[amountIdx].v) : 0;
+                const rawDate = cells[dateIdx] ? (cells[dateIdx].f || String(cells[dateIdx].v)) : '-';
+                const rawCat = cells[catIdx] ? String(cells[catIdx].v) : '-';
+                const rawOperator = cells[operatorIdx] ? String(cells[operatorIdx].v) : '-';
+
+                if (rawType === 'รายรับ') {
+                    sumIncome += rawAmount;
+                    cleanLogs.push({ date: rawDate, type: rawType, category: rawCat, operator: rawOperator, amount: rawAmount });
+                } else if (rawType === 'รายจ่าย') {
+                    sumExpense += rawAmount;
+                    cleanLogs.push({ date: rawDate, type: rawType, category: rawCat, operator: rawOperator, amount: rawAmount });
+                }
+            });
+
+            // อัปเดตข้อมูลการเงินลงบนการ์ด UI
+            document.getElementById('valTotalIncome').textContent = sumIncome.toLocaleString('th-TH', { minimumFractionDigits: 2 }) + ' THB';
+            document.getElementById('valTotalExpense').textContent = sumExpense.toLocaleString('th-TH', { minimumFractionDigits: 2 }) + ' THB';
+            
+            const netBalance = sumIncome - sumExpense;
+            const netValEl = document.getElementById('valNetBalance');
+            netValEl.textContent = netBalance.toLocaleString('th-TH', { minimumFractionDigits: 2 }) + ' THB';
+            
+            // ปรับสีตัวเลขสถานะเงินคงเหลือตามเกณฑ์กำไรขาดทุน
+            if (netBalance >= 0) {
+                netValEl.style.color = 'var(--cyber-green)';
+            } else {
+                netValEl.style.color = 'var(--cyber-pink)';
+            }
+
+            // แรนเดอร์ข้อมูลลงในตารางประวัติ (กลับอาร์เรย์เพื่อให้แสดงข้อมูลล่าสุดอยู่ด้านบน)
+            const tableBody = document.getElementById('metricsTableBody');
+            tableBody.innerHTML = '';
+            
+            cleanLogs.reverse().slice(0, 20).forEach(log => {
+                const tr = document.createElement('tr');
+                const badgeClass = log.type === 'รายรับ' ? 'badge-income' : 'badge-expense';
+                const amtSign = log.type === 'รายรับ' ? '+' : '-';
+                const amtColor = log.type === 'รายรับ' ? 'var(--cyber-green)' : 'var(--cyber-pink)';
+
+                tr.innerHTML = `
+                    <td>${log.date}</td>
+                    <td><span class="cyber-badge ${badgeClass}">${log.type}</span></td>
+                    <td>${log.category}</td>
+                    <td>${log.operator}</td>
+                    <td style="text-align: right; font-weight: 700; color: ${amtColor}; font-family: 'Orbitron', sans-serif;">
+                        ${amtSign}${log.amount.toLocaleString('th-TH', { minimumFractionDigits: 2 })}
+                    </td>
+                `;
+                tableBody.appendChild(tr);
+            });
+
+            loadingStatus.style.display = 'none';
+            realContent.style.display = 'block';
+
+        } catch (error) {
+            console.error('Data Metrics Retrieval Failure:', error);
+            loadingStatus.className = 'alert alert-error';
+            loadingStatus.textContent = '>> CRITICAL_ERROR: ล้มเหลวในการเชื่อมโยงสตรีมข้อมูล กรุณาตรวจสอบสิทธิ์การแชร์ชีตของคุณ';
+        }
+    }
+
+    document.getElementById('refreshMetricsBtn').addEventListener('click', fetchSheetMetrics);
+
     // เริ่มวงจรการทำงานฟอร์มเมื่อระบบโหลดสภาพแวดล้อมเสร็จสิ้น
     window.addEventListener('DOMContentLoaded', () => {
         setDefaultDateTime();
         updateCategories();
+        fetchSheetMetrics(); // โหลดสตรีมแดชบอร์ดล่วงหน้าไว้ในหน่วยความจำ
     });
 
     // =========================================================================
-    // MODAL INTERACTION LOGIC (ระบบควบคุมหน้าต่าง Database)
+    // MODAL INTERACTION LOGIC (ระบบควบคุมหน้าต่าง Database ป๊อปอัปดั้งเดิม)
     // =========================================================================
     const dbModal = document.getElementById('dbModal');
     const openDbBtn = document.getElementById('openDbBtn');
@@ -788,7 +1134,8 @@
             resetBtn();
             window.scrollTo({ top: 0, behavior: 'smooth' });
             
-            // รีเฟรช Iframe อัตโนมัติ (เพื่อให้ข้อมูลล่าสุดที่เพิ่งกรอกแสดงผลทันทีหากผู้ใช้เปิดดู)
+            // รีเฟรชแดชบอร์ดและ Iframe ทันทีเมื่อลงบันทึกรายการสำเร็จ ข้อมูลจะเรียลไทม์ทันใจ
+            fetchSheetMetrics();
             const iframe = document.querySelector('.modal-body iframe');
             iframe.src = iframe.src;
         })
